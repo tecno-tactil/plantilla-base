@@ -1,0 +1,211 @@
+/* Variables específicas para formularios de autenticación */
+:root {
+    --auth-bg-color: #f8f9fa;
+    --auth-card-bg: #ffffff;
+    --auth-card-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    --auth-icon-color: #0d6efd;
+    --auth-title-color: #212529;
+    --auth-subtitle-color: #6c757d;
+    --auth-input-border: #ced4da;
+    --auth-input-focus-border: #86b7fe;
+    --auth-input-focus-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    --auth-error-color: #dc3545;
+    --auth-link-color: #0d6efd;
+    --auth-link-hover: #0a58ca;
+    --auth-divider: #dee2e6;
+}
+
+[data-theme="dark"] {
+    --auth-bg-color: #121212;
+    --auth-card-bg: #1e1e1e;
+    --auth-card-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
+    --auth-title-color: #f8f9fa;
+    --auth-subtitle-color: #adb5bd;
+    --auth-input-border: #495057;
+    --auth-input-focus-border: #86b7fe;
+    --auth-input-focus-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    --auth-divider: #495057;
+}
+
+/* Fondo para la sección de autenticación */
+.auth-section {
+    background-color: var(--auth-bg-color);
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+    margin-top: -1.5rem;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+}
+
+/* Estilos para la tarjeta de autenticación */
+.auth-card {
+    background-color: var(--auth-card-bg);
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: var(--auth-card-shadow);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.auth-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+.auth-icon {
+    font-size: 3rem;
+    color: var(--auth-icon-color);
+    margin-bottom: 1rem;
+}
+
+.auth-title {
+    color: var(--auth-title-color);
+    font-weight: 600;
+}
+
+.auth-subtitle {
+    color: var(--auth-subtitle-color);
+}
+
+/* Estilos para formularios */
+.auth-form {
+    margin-top: 1.5rem;
+}
+
+.auth-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--auth-title-color);
+}
+
+.auth-input {
+    border-left: none;
+    padding: 0.75rem;
+    transition: all 0.2s ease;
+    background-color: transparent;
+}
+
+.auth-input:focus {
+    box-shadow: var(--auth-input-focus-shadow);
+    border-color: var(--auth-input-focus-border);
+    background-color: transparent;
+}
+
+.auth-input-icon {
+    background-color: transparent;
+    border-right: none;
+    color: var(--auth-subtitle-color);
+}
+
+.auth-password-toggle {
+    border-left: none;
+    color: var(--auth-subtitle-color);
+}
+
+.auth-password-toggle:hover {
+    background-color: transparent;
+    color: var(--auth-link-color);
+}
+
+.auth-checkbox {
+    margin-top: 0.3rem;
+}
+
+.auth-checkbox-label {
+    color: var(--auth-subtitle-color);
+}
+
+.auth-button {
+    padding: 0.75rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+    transition: all 0.2s ease;
+}
+
+.auth-button:hover {
+    transform: translateY(-2px);
+}
+
+/* Mensajes de error */
+.auth-error {
+    color: var(--auth-error-color);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.auth-hint {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Enlaces */
+.auth-link {
+    color: var(--auth-link-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.auth-link:hover {
+    color: var(--auth-link-hover);
+    text-decoration: underline;
+}
+
+.auth-switch-text {
+    color: var(--auth-subtitle-color);
+    margin-bottom: 0;
+}
+
+.auth-switch-link {
+    color: var(--auth-link-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.auth-switch-link:hover {
+    color: var(--auth-link-hover);
+    text-decoration: underline;
+}
+
+.auth-divider {
+    margin: 2rem 0;
+    color: var(--auth-divider);
+}
+
+/* Efectos de transición para inputs */
+.auth-input-group {
+    transition: transform 0.2s ease;
+}
+
+.auth-input-group:focus-within {
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .auth-section {
+        padding: 1rem 0;
+        margin-left: -0.5rem;
+        margin-right: -0.5rem;
+    }
+
+    .auth-card .card-body {
+        padding: 1.5rem !important;
+    }
+}
+
+/* Efecto de borde sutil en la tarjeta */
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--auth-icon-color), #6f42c1);
+    opacity: 0.8;
+}

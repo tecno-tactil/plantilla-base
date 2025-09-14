@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar Sesión - Mi App{% endblock %}
+
+{% block description %}Inicia sesión en tu cuenta para acceder a todos nuestros servicios.{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-section">
+    <div class="container container auth-container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow-sm auth-card">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-person-circle auth-icon"></i>
+                            <h1 class="h3 mb-3 fw-normal auth-title">Iniciar Sesión</h1>
+                            <p class="text-muted auth-subtitle">Ingresa a tu cuenta para continuar</p>
+                        </div>
+
+                        <form class="auth-form" method="POST" action="{{ url_for('auth.login') }}">
+                            {{ form.hidden_tag() }}
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label auth-label">Correo Electrónico</label>
+                                <div class="input-group">
+                                    <span class="input-group-text auth-input-icon">
+                                        <i class="bi bi-envelope"></i>
+                                    </span>
+                                    {{ form.email(class="form-control auth-input", placeholder="tu@ejemplo.com") }}
+                                </div>
+                                {% for error in form.email.errors %}
+                                <div class="auth-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label auth-label">Contraseña</label>
+                                <div class="input-group">
+                                    <span class="input-group-text auth-input-icon">
+                                        <i class="bi bi-lock"></i>
+                                    </span>
+                                    {{ form.password(class="form-control auth-input", placeholder="Ingresa tu
+                                    contraseña") }}
+                                    <button class="btn btn-outline-secondary auth-password-toggle" type="button"
+                                        id="togglePassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                {% for error in form.password.errors %}
+                                <div class="auth-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                {{ form.remember_me(class="form-check-input auth-checkbox") }}
+                                <label class="form-check-label auth-checkbox-label" for="remember_me">
+                                    Recordar sesión
+                                </label>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary auth-button">Iniciar Sesión</button>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <a href="#" class="auth-link">¿Olvidaste tu contraseña?</a>
+                            </div>
+                        </form>
+
+                        <hr class="auth-divider">
+
+                        <div class="text-center">
+                            <p class="auth-switch-text">¿No tienes una cuenta? <a href="{{ url_for('auth.register') }}"
+                                    class="auth-switch-link">Regístrate aquí</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

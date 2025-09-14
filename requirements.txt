@@ -1,0 +1,46 @@
+# Flask Framework
+Flask
+Werkzeug
+Jinja2
+
+# Database
+Flask-SQLAlchemy
+SQLAlchemy
+Flask-Migrate
+psycopg2-binary
+# psycopg2-binary==2.9.7 # Alternativa para PostgreSQL
+
+# Authentication & Security
+Flask-Login
+Flask-WTF
+WTForms
+email-validator
+bcrypt
+
+# API Development (opcional)
+Flask-RESTful
+Flask-JWT-Extended
+
+# Email
+Flask-Mail
+
+# File Uploads
+Flask-Uploads
+
+# CORS (para APIs)
+Flask-CORS
+
+# Environment Variables
+python-dotenv
+
+# Testing
+pytest
+pytest-flask
+
+# Utilities
+requests
+Pillow # Para procesamiento de imágenes
+
+# Development Tools
+debugpy # Debugging
+Flask-DebugToolbar

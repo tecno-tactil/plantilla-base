@@ -1,0 +1,75 @@
+/* Fondo para la sección de autenticación */
+.auth-section {
+    background-color: var(--auth-bg-color);
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+    margin-top: -1.5rem;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+}
+
+/* Estilos para la tarjeta de autenticación */
+.auth-card {
+    background-color: var(--auth-card-bg);
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: var(--auth-card-shadow);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.auth-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+/* Indicador de fortaleza de contraseña */
+.password-strength {
+    margin-top: 0.5rem;
+}
+
+.password-strength .progress {
+    height: 6px;
+    border-radius: 3px;
+    margin-bottom: 0.25rem;
+}
+
+.password-strength .progress-bar {
+    transition: width 0.5s ease;
+}
+
+/* Efecto de borde sutil en la tarjeta */
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6f42c1, var(--auth-icon-color));
+    opacity: 0.8;
+}
+
+/* Ajustes específicos para el formulario de registro */
+.auth-form .row {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+}
+
+.auth-form .row>div {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+/* Ajustes responsivos para formulario de registro */
+@media (max-width: 768px) {
+    .auth-form .row>div {
+        margin-bottom: 1rem;
+    }
+
+    .auth-section {
+        padding: 1rem 0;
+    }
+}

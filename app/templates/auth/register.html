@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Registro - Mi App{% endblock %}
+
+{% block description %}Crea una nueva cuenta para acceder a todos nuestros servicios exclusivos.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-section">
+    <div class="container auth-container">
+
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-7">
+                <div class="card shadow-sm auth-card">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-person-plus auth-icon"></i>
+                            <h1 class="h3 mb-3 fw-normal auth-title">Crear Cuenta</h1>
+                            <p class="text-muted auth-subtitle">Completa tus datos para registrarte</p>
+                        </div>
+
+                        <form class="auth-form" method="POST" action="{{ url_for('auth.register') }}">
+                            {{ form.hidden_tag() }}
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="first_name" class="form-label auth-label">Nombre</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text auth-input-icon">
+                                                <i class="bi bi-person"></i>
+                                            </span>
+                                            {{ form.first_name(class="form-control auth-input", placeholder="Tu nombre")
+                                            }}
+                                        </div>
+                                        {% for error in form.first_name.errors %}
+                                        <div class="auth-error">{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="last_name" class="form-label auth-label">Apellido</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text auth-input-icon">
+                                                <i class="bi bi-person"></i>
+                                            </span>
+                                            {{ form.last_name(class="form-control auth-input", placeholder="Tu
+                                            apellido") }}
+                                        </div>
+                                        {% for error in form.last_name.errors %}
+                                        <div class="auth-error">{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label auth-label">Nombre de usuario</label>
+                                <div class="input-group">
+                                    <span class="input-group-text auth-input-icon">
+                                        <i class="bi bi-person-fill"></i>
+                                    </span>
+                                    {{ form.username(class="form-control auth-input", placeholder="pepe") }}
+                                </div>
+                                {% for error in form.username.errors %}
+                                <div class="auth-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label auth-label">Correo Electrónico</label>
+                                <div class="input-group">
+                                    <span class="input-group-text auth-input-icon">
+                                        <i class="bi bi-envelope"></i>
+                                    </span>
+                                    {{ form.email(class="form-control auth-input", placeholder="tu@ejemplo.com") }}
+                                </div>
+                                {% for error in form.email.errors %}
+                                <div class="auth-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label auth-label">Contraseña</label>
+                                <div class="input-group">
+                                    <span class="input-group-text auth-input-icon">
+                                        <i class="bi bi-lock"></i>
+                                    </span>
+                                    {{ form.password(class="form-control auth-input", placeholder="Crea una contraseña
+                                    segura")
+                                    }}
+                                    <button class="btn btn-outline-secondary auth-password-toggle" type="button"
+                                        id="togglePassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text auth-hint">
+                                    La contraseña debe tener al menos 8 caracteres, incluir una mayúscula, un número y
+                                    un
+                                    carácter especial.
+                                </div>
+                                {% for error in form.password.errors %}
+                                <div class="auth-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="confirm_password" class="form-label auth-label">Confirmar Contraseña</label>
+                                <div class="input-group">
+                                    <span class="input-group-text auth-input-icon">
+                                        <i class="bi bi-lock-fill"></i>
+                                    </span>
+                                    {{ form.confirm_password(class="form-control auth-input", placeholder="Repite tu
+                                    contraseña") }}
+                                    <button class="btn btn-outline-secondary auth-password-toggle" type="button"
+                                        id="toggleConfirmPassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                {% for error in form.confirm_password.errors %}
+                                <div class="auth-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                {{ form.terms(class="form-check-input auth-checkbox") }}
+                                <label class="form-check-label auth-checkbox-label" for="terms">
+                                    Acepto los <a href="#" class="auth-link">términos y condiciones</a> y la <a href="#"
+                                        class="auth-link">política de privacidad</a>
+                                </label>
+                                {% for error in form.terms.errors %}
+                                <div class="auth-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary auth-button">Crear Cuenta</button>
+                            </div>
+                        </form>
+
+                        <hr class="auth-divider">
+
+                        <div class="text-center">
+                            <p class="auth-switch-text">¿Ya tienes una cuenta? <a href="{{ url_for('auth.login') }}"
+                                    class="auth-switch-link">Inicia sesión aquí</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}

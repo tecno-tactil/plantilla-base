@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Mi App Flask{% endblock %}
+{% block description %}Una plantilla completa para desarrollar aplicaciones web con Flask y PostgreSQL{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section fade-in-up">
+    <h1 class="hero-title">Bienvenido a Mi App Flask</h1>
+    <p class="hero-subtitle">
+        Una plantilla completa y moderna para desarrollar aplicaciones web escalables
+        con Flask, PostgreSQL y las mejores prácticas de desarrollo
+    </p>
+
+    {% if not current_user.is_authenticated %}
+    <div class="cta-buttons">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg px-5 py-3">
+            <i class="bi bi-person-plus me-2"></i>Registrarse
+        </a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg px-5 py-3">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+        </a>
+    </div>
+    {% else %}
+    <div class="cta-buttons">
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary btn-lg px-5 py-3">
+            <i class="bi bi-speedometer2 me-2"></i>Ir al Dashboard
+        </a>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-secondary btn-lg px-4 py-3">
+            <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Estadísticas -->
+<div class="stats-section fade-in-up stagger-1">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">1000+</span>
+                    <span class="stat-label">Usuarios</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Funciones</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Soporte</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<section class="features-section fade-in-up stagger-2">
+    <div class="container">
+        <h2 class="section-title">Características Principales</h2>
+        <p class="section-subtitle">
+            Descubre todas las funcionalidades que hacen de esta plantilla la base perfecta para tus proyectos
+        </p>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card feature-card hover-lift">
+                    <div class="card-body">
+                        <div class="feature-icon bg-gradient-primary">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <h3 class="feature-title">Autenticación Segura</h3>
+                        <p class="feature-description">
+                            Sistema completo de registro y login con validación de contraseñas seguras,
+                            verificación de email y recuperación de contraseñas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card feature-card hover-lift">
+                    <div class="card-body">
+                        <div class="feature-icon"
+                            style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3 class="feature-title">Protección CSRF</h3>
+                        <p class="feature-description">
+                            Todas las vistas están protegidas contra ataques Cross-Site Request Forgery
+                            con tokens de seguridad automáticos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card feature-card hover-lift">
+                    <div class="card-body">
+                        <div class="feature-icon"
+                            style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                            <i class="bi bi-puzzle"></i>
+                        </div>
+                        <h3 class="feature-title">Estructura Modular</h3>
+                        <p class="feature-description">
+                            Arquitectura escalable con blueprints de Flask para una fácil expansión
+                            y mantenimiento del código.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card feature-card hover-lift">
+                    <div class="card-body">
+                        <div class="feature-icon"
+                            style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                            <i class="bi bi-database"></i>
+                        </div>
+                        <h3 class="feature-title">PostgreSQL</h3>
+                        <p class="feature-description">
+                            Integración completa con PostgreSQL usando SQLAlchemy ORM
+                            para un manejo eficiente de la base de datos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card feature-card hover-lift">
+                    <div class="card-body">
+                        <div class="feature-icon"
+                            style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h3 class="feature-title">Diseño Responsivo</h3>
+                        <p class="feature-description">
+                            Interfaz completamente responsive con Bootstrap 5, optimizada
+                            para todos los dispositivos y tamaños de pantalla.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card feature-card hover-lift">
+                    <div class="card-body">
+                        <div class="feature-icon"
+                            style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+                            <i class="bi bi-lightning"></i>
+                        </div>
+                        <h3 class="feature-title">Alto Rendimiento</h3>
+                        <p class="feature-description">
+                            Optimizada para velocidad con caché inteligente, compresión
+                            de assets y carga asíncrona de recursos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials o Call to Action adicional -->
+{% if not current_user.is_authenticated %}
+<section class="py-5 fade-in-up stagger-3">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <h3 class="h2 mb-4">¿Listo para comenzar?</h3>
+                        <p class="lead text-muted mb-4">
+                            Únete a nuestra comunidad y descubre todas las posibilidades
+                            que esta plantilla puede ofrecerte para tus proyectos.
+                        </p>
+                        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg px-4">
+                                <i class="bi bi-rocket-takeoff me-2"></i>Comenzar Ahora
+                            </a>
+                            <a href="#" class="btn btn-outline-primary btn-lg px-4">
+                                <i class="bi bi-play-circle me-2"></i>Ver Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+{% endblock %}

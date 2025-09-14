@@ -1,0 +1,379 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Mi Aplicación{% endblock %}
+{% block description %}Panel de control principal de la aplicación{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Estilos específicos para el dashboard */
+    .dashboard-card {
+        border-radius: 1rem;
+        transition: all 0.3s ease;
+        border: none;
+        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+        margin-bottom: 1rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1e293b;
+        line-height: 1;
+    }
+
+    .stat-label {
+        color: #64748b;
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+        letter-spacing: 0.05em;
+    }
+
+    .chart-container {
+        position: relative;
+        height: 300px;
+        padding: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .stat-number {
+            font-size: 2rem;
+        }
+
+        .dashboard-card {
+            margin-bottom: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block breadcrumb %}
+<div class="row">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{{ url_for('main.index') if url_for else '#' }}">
+                        <i class="bi bi-house me-1"></i>Inicio
+                    </a>
+                </li>
+                <li class="breadcrumb-item active">Dashboard</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Header del Dashboard -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="h2 text-gradient mb-1">Dashboard</h1>
+                <p class="text-muted mb-0">Bienvenido de nuevo, aquí tienes un resumen de tu actividad</p>
+            </div>
+            <div>
+                <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#newItemModal">
+                    <i class="bi bi-plus-lg me-1"></i>Nuevo
+                </button>
+                <button class="btn btn-outline-primary" onclick="refreshDashboard()">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Actualizar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Estadísticas Principales -->
+<div class="row mb-4">
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card dashboard-card h-100">
+            <div class="card-body text-center">
+                <div class="stat-icon bg-gradient-primary mx-auto">
+                    <i class="bi bi-people"></i>
+                </div>
+                <div class="stat-number">1,234</div>
+                <div class="stat-label">Usuarios</div>
+                <small class="text-success">
+                    <i class="bi bi-arrow-up me-1"></i>+12% vs mes anterior
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card dashboard-card h-100">
+            <div class="card-body text-center">
+                <div class="stat-icon mx-auto" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    <i class="bi bi-cart-check"></i>
+                </div>
+                <div class="stat-number">5,678</div>
+                <div class="stat-label">Ventas</div>
+                <small class="text-success">
+                    <i class="bi bi-arrow-up me-1"></i>+8% vs mes anterior
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card dashboard-card h-100">
+            <div class="card-body text-center">
+                <div class="stat-icon mx-auto" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                    <i class="bi bi-currency-euro"></i>
+                </div>
+                <div class="stat-number">€89,234</div>
+                <div class="stat-label">Ingresos</div>
+                <small class="text-success">
+                    <i class="bi bi-arrow-up me-1"></i>+15% vs mes anterior
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card dashboard-card h-100">
+            <div class="card-body text-center">
+                <div class="stat-icon mx-auto" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <div class="stat-number">23</div>
+                <div class="stat-label">Problemas</div>
+                <small class="text-danger">
+                    <i class="bi bi-arrow-down me-1"></i>-5% vs mes anterior
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gráficos y Tablas -->
+<div class="row mb-4">
+    <div class="col-lg-8 mb-3">
+        <div class="card shadow-custom">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title">
+                        <i class="bi bi-bar-chart me-2"></i>Tendencias de Ventas
+                    </h5>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button"
+                            data-bs-toggle="dropdown">
+                            <i class="bi bi-calendar me-1"></i>Último mes
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Última semana</a></li>
+                            <li><a class="dropdown-item" href="#">Último mes</a></li>
+                            <li><a class="dropdown-item" href="#">Último trimestre</a></li>
+                            <li><a class="dropdown-item" href="#">Último año</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-3">
+        <div class="card shadow-custom h-100">
+            <div class="card-header">
+                <h5 class="card-title">
+                    <i class="bi bi-pie-chart me-2"></i>Distribución por Categoría
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de Actividad Reciente -->
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-custom">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title">
+                        <i class="bi bi-clock-history me-2"></i>Actividad Reciente
+                    </h5>
+                    <a href="#" class="btn btn-sm btn-outline-light">
+                        <i class="bi bi-eye me-1"></i>Ver todo
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Acción</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar bg-primary text-white rounded-circle me-3"
+                                            style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            JD
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold">Juan Díaz</div>
+                                            <small class="text-muted">juan@email.com</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Creó un nuevo producto</td>
+                                <td><span class="badge bg-success">Completado</span></td>
+                                <td>Hace 2 minutos</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1" title="Ver detalles"
+                                        data-bs-toggle="tooltip">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" title="Editar"
+                                        data-bs-toggle="tooltip">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar bg-success text-white rounded-circle me-3"
+                                            style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            MG
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold">María García</div>
+                                            <small class="text-muted">maria@email.com</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Actualizó configuración</td>
+                                <td><span class="badge bg-warning">Pendiente</span></td>
+                                <td>Hace 15 minutos</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1" title="Ver detalles"
+                                        data-bs-toggle="tooltip">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" title="Editar"
+                                        data-bs-toggle="tooltip">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar bg-info text-white rounded-circle me-3"
+                                            style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            PR
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold">Pedro Rodríguez</div>
+                                            <small class="text-muted">pedro@email.com</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Eliminó un registro</td>
+                                <td><span class="badge bg-danger">Error</span></td>
+                                <td>Hace 1 hora</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1" title="Ver detalles"
+                                        data-bs-toggle="tooltip">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" title="Editar"
+                                        data-bs-toggle="tooltip">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Nuevo Item -->
+<div class="modal fade" id="newItemModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-plus-lg me-2"></i>Crear Nuevo Item
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="newItemForm">
+                    <div class="mb-3">
+                        <label for="itemName" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="itemName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="itemDescription" class="form-label">Descripción</label>
+                        <textarea class="form-control" id="itemDescription" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="itemCategory" class="form-label">Categoría</label>
+                        <select class="form-select" id="itemCategory" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="categoria1">Categoría 1</option>
+                            <option value="categoria2">Categoría 2</option>
+                            <option value="categoria3">Categoría 3</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x me-1"></i>Cancelar
+                </button>
+                <button type="button" class="btn btn-primary" onclick="createNewItem()">
+                    <i class="bi bi-check me-1"></i>Crear
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js para los gráficos -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+<!-- JavaScript específico del dashboard -->
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
